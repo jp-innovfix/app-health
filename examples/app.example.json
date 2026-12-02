@@ -1,0 +1,38 @@
+{
+  "app_id": "example-app",
+  "display_name": "Example App",
+  "timezone": "Asia/Kolkata",
+  "currency": "INR",
+  "refresh": {
+    "local_time": "04:00",
+    "reporting_window": "previous_complete_calendar_day",
+    "execution": "host_application_server"
+  },
+  "report_tabs": ["product_manager_focus", "revenue_graph", "metrics"],
+  "enabled_metrics": [
+    "revenue",
+    "registrations",
+    "signup_day_first_purchase_conversion",
+    "call_connection_rate",
+    "average_talk_time",
+    "arpu",
+    "arppu",
+    "d3_app_open_retention"
+  ],
+  "population": {
+    "exclude_bots": true,
+    "exclude_creators": true
+  },
+  "revenue_date_field": "payment_completed_at",
+  "arpu_denominator": "unique_customers_with_any_call_attempt",
+  "call_breakdowns": ["random", "individual"],
+  "benchmarks": {
+    "signup_day_first_purchase_conversion": {"operator": ">", "value": 0.25, "unit": "ratio"},
+    "audio_connection_rate": {"operator": ">", "value": 0.5, "unit": "ratio"},
+    "video_connection_rate": {"operator": ">", "value": 0.5, "unit": "ratio"},
+    "audio_average_talk_time": {"operator": ">", "value": 150, "unit": "seconds"},
+    "video_average_talk_time": {"operator": ">", "value": 100, "unit": "seconds"},
+    "arppu": {"operator": ">", "value": 450, "unit": "INR"},
+    "d3_app_open_retention": {"operator": ">=", "value": 0.04, "unit": "ratio"}
+  }
+}
