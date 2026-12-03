@@ -25,6 +25,13 @@ Unique eligible customers with a recorded app open on exactly the third local ca
 
 The example target is at least 4%, including exactly 4%. Keep this separate from call or message activity retention and rolling three-day returns. Document how each backend records an app open; a heartbeat-based implementation must state its inactivity threshold.
 
+## Creator payouts and repeat activity
+
+- **Net payout share** is net creator withdrawals recorded as paid divided by gross completed purchase revenue for the same local day. Include the rupee or other local-currency amount and count. Prefer the settlement timestamp. Label any reporting-date or notification-time substitute.
+- **Gross payout share** uses the withdrawal amount before deductions on those paid records. **Earnings share** uses money credited to creator balances on the earning date. A creator can earn one day and withdraw another. The period share is the sum of amounts divided by the sum of revenue. With zero revenue the share is unavailable.
+- **Repeat calls** count the share of signup-day callers who complete another eligible call on local days 1–7 after signup. Report returns to any creator and returns to the original creator separately. For **repeat purchases**, follow first-time buyers from their first purchase date and count each buyer who buys again on days 1–7. Only use cohorts with all seven follow-up days observed.
+- **D1-only purchase conversion** uses first purchases on the next local calendar day. Cumulative conversion through D1 includes both D0 and D1 first buyers. Registration plus 24 hours uses elapsed time from each registration. All three use the full eligible registration cohort as denominator.
+
 ## Dates, comparisons, and recommendations
 
 Use explicit dates and the configured app timezone. Include source timestamps and show when a saved report is stale. Never relabel an older report as yesterday's report. Compare this week's completed weekdays with the corresponding weekdays from the prior week; show the prior full-week total only as a separately labeled number. Missing observations are not zero revenue.

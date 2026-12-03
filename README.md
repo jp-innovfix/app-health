@@ -1,23 +1,38 @@
-# App Health
+# App Health GPT
 
-A shared product-health review format for apps. Each app supplies its own metrics and benchmarks; the report turns them into a short daily review.
+A compact product analyst for daily app reviews. Ask “Why did revenue fall yesterday?”, “Which call route needs attention?” or “What share of revenue went to creators?” Use the same instructions for one app, a language segment or a portfolio.
 
-## Three report tabs
+## Use it with your AI model
 
-1. **Product manager focus** — the most important metric gaps, supporting numbers, and suggested investigations. Separate evidence from possible causes.
-2. **Revenue graph** — this week versus last week, with a comparison of the same completed weekdays.
-3. **Metrics** — registrations, signup-day purchase conversion, call connections, average talk time, ARPU, ARPPU, and D3 app-open retention where applicable.
+1. Copy the contents of [APP_HEALTH_GPT.md](APP_HEALTH_GPT.md) into your assistant’s instructions.
+2. Supply dated aggregates through your private analytics workflow. Include the timezone, currency, source cutoff, completion status and event definitions. Keep customer records, credentials and measured business figures outside this repository.
+3. Ask a product question. The intended answer gives the result, the largest measured driver and one next action. For a portfolio, it gives one row per app and identifies any difference in measurement.
 
-Use a neutral report background, readable text, and small status highlights. Keep the tabs clear and easy to switch. Tickets are outside this review's scope.
+The daily dashboard has **Product summary**, **Revenue graph** and **Metrics** tabs. Compare the same completed weekdays on the graph. The example host schedule refreshes the previous day at 4 AM in the configured timezone.
 
-## Use with any app
+Choose the applicable metrics and benchmarks in the example configuration. A calling app can use separate random and individual connection rates. A game can use search-to-session conversion. Each keeps its own event definition. [Example configuration](examples/app.example.json) · [Metric definitions](docs/metrics.md)
 
-Copy [`examples/app.example.json`](examples/app.example.json), give the app a name, and set the metrics and targets that apply. Calling metrics can be disabled for apps without calls. Benchmarks are app-specific: the example calling-app thresholds are starting values, not universal industry standards.
+## Check revenue changes locally
 
-Read [`docs/metrics.md`](docs/metrics.md) before connecting data. Every report must include its timezone, reporting date, source timestamp, freshness, and completion status. Show missing data as unavailable, never as zero.
+The optional Python 3.9+ calculator reads a private JSON file, writes aggregate results to standard output and makes no network requests. Run both comparisons when the required dates are available.
 
-For a scheduled deployment, the host application should collect and save the previous complete day's report at **4:00 AM Asia/Kolkata**. This repository does not install a scheduler or connect to production data.
+```sh
+python3 tools/revenue_change.py /path/to/private/daily.json
+python3 tools/revenue_change.py /path/to/private/daily.json --baseline same-weekday
+```
 
-## Public repository scope
+Use `--date YYYY-MM-DD` to review a past day. Without a date, each app uses yesterday in its own timezone.
 
-This repository contains the reusable review format and example configuration only. It contains no production records, live app reports, private application source, host addresses, or credentials. Keep production configuration and report storage in the application that runs the review.
+| JSON field | Meaning |
+|---|---|
+| `apps` | Array of apps. Each has a `name`, IANA `timezone`, `currency` and a `days` array. |
+| `days[].date`, `complete`, `as_of` | Local date, a boolean completion flag and an ISO 8601 source timestamp with timezone offset. A complete day needs a source cutoff after the local day ended. |
+| `days[].revenue` | Gross completed purchase revenue in the app’s currency. Use a JSON number or a decimal string. |
+| `days[].payers` | Optional distinct eligible customers with a positive purchase that day. Enables the payer-count and spend-per-payer breakdown. |
+| `days[].purchases` | Optional successful positive purchase count. Enables average purchase value and, with payers, purchases per payer. |
+
+Each result includes the dates and status of both observations. When both dates have payers, the two currency contributions reconcile to the revenue change at the displayed precision. Missing observations stay unavailable. A zero baseline leaves percentage growth undefined. The calculator supplies the arithmetic. The GPT instructions guide the investigation using any additional private evidence you provide.
+
+## License
+
+The instructions, calculator and documentation are available under the [MIT License](LICENSE).
